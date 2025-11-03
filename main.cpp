@@ -46,14 +46,14 @@ int main() {
     std::vector<std::string> blacklist = config["blacklist"].get<std::vector<std::string>>();
 
     // 2. fanotify 초기화
-    int fan_fd = fanotify_init(FAN_CLASS_PRE_CONTENT | FAN_CLOEXEC, O_RDONLY | O_CLOEXEC);
+    int fan_fd = fanotify_init(FAN_CLASS_CONTENT | FAN_CLOEXEC, O_RDONLY | O_CLOEXEC);
     if (fan_fd == -1) {
         perror("fanotify_init");
         return 1;
     }
 
     // 3. 감시할 마운트 지점 추가
-    if (fanotify_mark(fan_fd, FAN_MARK_ADD | FAN_MARK_MOUNT, FAN_OPEN, AT_FDCWD, mount_point.c_str()) == -1) {
+    if (fanotify_mark(fan_fd, FAN_MARK_ADD | FAN_MARK_MOUNT, FAN_OPEN_PERM, AT_FDCWD, mount_point.c_str()) == -1) {
         perror("fanotify_mark");
         close(fan_fd);
         return 1;

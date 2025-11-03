@@ -1,0 +1,6 @@
+# Build artifacts
+*.o
+fanotify_ac
+
+# Log files
+*.log
