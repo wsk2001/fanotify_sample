@@ -1,0 +1,7 @@
+{
+  "mount_point": "/",
+  "blacklist": [
+    "/usr/bin/cat",
+    "/bin/cat"
+  ]
+}
